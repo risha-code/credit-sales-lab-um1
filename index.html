@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMSCHOOL ONE · SALES LAB — Практика презентации рассрочки</title>
+<style>
+:root{
+  --ink:#29213b;--muted:#746d83;--lav:#8b72c8;--lav2:#eee9f8;--lav3:#d9cef0;
+  --orange:#f29a52;--orange2:#fff0e2;--bg:#f8f6fb;--white:#fff;
+  --line:#e8e2ef;--green:#2d8965;--shadow:0 14px 40px rgba(54,37,83,.09);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+button{font:inherit;cursor:pointer}
+.app{max-width:1180px;margin:0 auto;padding:25px 22px 55px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;color:var(--muted);font-size:13px;font-weight:750;letter-spacing:.06em}
+.brand{display:flex;align-items:center;gap:9px}
+.brand-mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--lav),#b9a6e5);display:grid;place-items:center;color:white;font-weight:900}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:white;letter-spacing:0;font-weight:650}
+.hero{background:linear-gradient(135deg,#302645,#51416f);color:white;border-radius:28px;padding:30px 34px;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:22px}
+.hero:after{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:rgba(242,154,82,.16);right:-75px;top:-120px}
+.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:800;color:#d8c9f3;text-transform:uppercase}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.04;margin:12px 0 10px;max-width:760px;letter-spacing:-.04em}
+.hero p{max-width:760px;color:#f0ebf7;font-size:16px;margin:0}
+.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,30px);box-shadow:var(--shadow)}
+h2{font-size:clamp(25px,4vw,34px);line-height:1.12;letter-spacing:-.03em;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 22px}
+.kicker{color:var(--lav);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.flip-card{border:1px solid var(--line);border-radius:18px;background:var(--lav2);padding:0;text-align:left;color:var(--ink);min-height:188px;position:relative;overflow:hidden;transition:.2s;box-shadow:0 5px 16px rgba(54,37,83,.035)}
+.flip-card:hover{transform:translateY(-2px);border-color:var(--lav)}
+.flip-card.open{background:#fff;border-color:#cbbbe8}
+.card-inner{padding:18px;height:100%;display:flex;flex-direction:column;min-height:188px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-num{font-size:11px;color:var(--lav);font-weight:900;letter-spacing:.1em}
+.card-icon{width:34px;height:34px;border-radius:11px;background:#fff;color:var(--lav);display:grid;place-items:center;font-size:18px}
+.card-title{font-size:18px;font-weight:850;line-height:1.2;letter-spacing:-.02em}
+.card-hint{margin-top:auto;padding-top:17px;font-size:11px;color:var(--muted);font-weight:650}
+.card-desc{font-size:12px;color:var(--muted);margin:10px 0 8px}
+.example{font-size:13px;line-height:1.45;color:#504568;background:#f8f6fb;border-left:3px solid var(--orange);padding:10px 11px;border-radius:0 10px 10px 0}
+.flip-card.open .card-hint{display:none}
+.flip-card.open .card-icon{background:var(--orange2);color:#9c5c25}
+.bottom-cta{display:flex;justify-content:center;margin-top:23px}
+.btn{border:0;border-radius:13px;padding:14px 22px;font-weight:850;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:var(--lav);color:white;box-shadow:0 7px 16px rgba(139,114,200,.22)}
+.btn-primary:hover{background:#765db4;transform:translateY(-1px)}
+.btn-orange{background:var(--orange);color:#2d2139}
+.btn-ghost{background:var(--lav2);color:#584681;border:1px solid #e0d7ef}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.practice-layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;align-items:start}
+.cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case-card{border:1px solid var(--line);border-radius:17px;background:#fff;padding:17px 18px;min-height:205px;display:flex;flex-direction:column;box-shadow:0 5px 16px rgba(54,37,83,.035)}
+.case-title{font-size:18px;font-weight:850;letter-spacing:-.02em;margin:0 0 10px}
+.case-text{font-size:14px;color:#504a5e;line-height:1.5;margin:0 0 16px}
+.case-task{margin-top:auto;color:#b96a2c;font-size:12px;font-weight:900;letter-spacing:.045em}
+.case-card:nth-child(n+4){background:#fcfbfe}
+.timer-panel{background:linear-gradient(160deg,#302645,#51416f);color:#fff;border-radius:22px;padding:23px 19px;box-shadow:var(--shadow);position:sticky;top:18px;text-align:center}
+.timer-kicker{color:#d8c9f3;font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.timer-display{font-size:clamp(48px,5vw,64px);font-weight:900;letter-spacing:-.06em;line-height:1.15;margin:14px 0 8px;font-variant-numeric:tabular-nums}
+.timer-status{font-size:13px;color:#eee8f7;min-height:22px;margin-bottom:15px}
+.timer-track{height:7px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin:0 0 18px}
+.timer-track span{height:100%;width:100%;display:block;background:linear-gradient(90deg,#c8b7ee,var(--orange));border-radius:99px;transition:width .25s linear}
+.timer-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.timer-buttons .btn{padding:11px 10px;font-size:13px}
+.timer-note{font-size:11px;color:#d8cfe7;margin-top:15px}
+.finished .timer-display{color:#ffc18c}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+.hidden{display:none!important}
+@media(max-width:850px){
+ .practice-layout{grid-template-columns:1fr}
+ .timer-panel{position:relative;top:auto;grid-row:1}
+ .timer-display{font-size:54px}
+}
+@media(max-width:650px){
+ .app{padding:15px 12px 35px}.topbar{font-size:10px}.hero{padding:24px 21px}
+ .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .flip-card,.card-inner{min-height:190px}.card-inner{padding:13px}
+ .card-title{font-size:15px}.card-desc{font-size:11px}.example{font-size:12px}
+ .cases-grid{grid-template-columns:1fr}.case-card{min-height:unset}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand"><span class="brand-mark">U</span><span>UMSCHOOL ONE · SALES LAB</span></div>
+    <span class="pill" id="page-label">Инструменты презентации</span>
+  </div>
+
+  <section id="page-tools">
+    <div class="hero">
+      <div class="eyebrow">Забери в работу</div>
+      <h1>7 инструментов презентации</h1>
+      <p>Как помочь родителю увидеть возможности и ценность решения. Нажми на карточку, чтобы открыть пример формулировки.</p>
+    </div>
+    <div class="panel">
+      <div class="kicker">Инструментарий менеджера</div>
+      <h2>Выбирай подходящий приём</h2>
+      <p class="lead">Карточки можно открывать и закрывать — попробуй несколько вариантов подачи.</p>
+      <div class="tools-grid">
+        <button class="flip-card" type="button" aria-expanded="false">
+          <div class="card-inner">
+            <div class="card-top"><span class="card-num">ИНСТРУМЕНТ 01</span><span class="card-icon">✦</span></div>
+            <div class="card-title">Сторителлинг</div>
+            <div class="card-hint">Нажми, чтобы увидеть пример ↗</div>
+            <div class="card-content hidden">
+              <div class="card-desc">История, в которой родитель может узнать себя или свою ситуацию.</div>
+              <div class="example">«У нас был родитель, который тоже сначала хотел оплачивать занятия помесячно. Но потом решил распределить оплату на более длительный срок».</div>
+            </div>
+          </div>
+        </button>
+        <button class="flip-card" type="button" aria-expanded="false">
+          <div class="card-inner">
+            <div class="card-top"><span class="card-num">ИНСТРУМЕНТ 02</span><span class="card-icon">♡</span></div>
+            <div class="card-title">Личный пример</div>
+            <div class="card-hint">Нажми, чтобы увидеть пример ↗</div>
+            <div class="card-content hidden">
+              <div class="card-desc">Собственный опыт или опыт близких, который делает аргумент живым.</div>
+              <div class="example">«Когда я покупал обучение для брата, мы рассматривали максимальный срок. Так обязательный платёж получился меньше, а при возможности можно было вносить больше и погашать досрочно».</div>
+            </div>
+          </div>
+        </button>
+        <button class="flip-card" type="button" aria-expanded="false">
+          <div class="card-inner">
+            <div class="card-top"><span class="card-num">ИНСТРУМЕНТ 03</span><span class="card-icon">⌁</span></div>
+            <div class="card-title">Метафора и образ</div>
+            <div class="card-hint">Нажми, чтобы увидеть пример ↗</div>
+            <div class="card-content hidden">
+              <div class="card-desc">Объясняем принцип через знакомый образ.</div>
+              <div class="example">«Это как разделить длинную дистанцию на несколько комфортных отрезков: цель остаётся прежней, но двигаться к ней становится проще».</div>
+            </div>
+          </div>
+        </button>
+        <button class="flip-card" type="button" aria-expanded="false">
+          <div class="card-inner">
+            <div class="card-top"><span class="card-num">ИНСТРУМЕНТ 04</span><span class="card-icon">◎</span></div>
+            <div class="card-title">Образ будущего</div>
+            <div class="card-hint">Нажми, чтобы увидеть пример ↗</div>
+            <div class="card-content hidden">
+              <div class="card-desc">Помогаем представить, как решение будет работать в жизни семьи.</div>
+              <div class="example">«Представьте, что ребёнок уже занимается, а расходы на подготовку распределены на несколько месяцев. Вам не нужно каждый раз искать всю сумму заново».</div>
+            </div>
+          </div>
+        </button>
+        <button class="flip-card" type="button" aria-expanded="false">
+          <div class="card-inner">
+            <div class="card-top"><span class="card-num">ИНСТРУМЕНТ 05</span><span class="card-icon">⇄</span></div>
+            <div class="card-title">Контраст сценариев</div>
+            <div class="card-hint">Нажми, чтобы увидеть пример ↗</div>
+            <div class="card-content hidden">
+              <div class="card-desc">Показываем два варианта и предлагаем сравнить их.</div>
+              <div class="example">«Можно оплатить всю сумму сразу и уменьшить текущий финансовый резерв. А можно распределить платежи и сохранить большую часть средств в распоряжении семьи».</div>
+            </div>
+          </div>
+        </button>
+        <button class="flip-card" type="button" aria-expanded="false">
+          <div class="card-inner">
+            <div class="card-top"><span class="card-num">ИНСТРУМЕНТ 06</span><span class="card-icon">♡</span></div>
+            <div class="card-title">Эмоциональная привязка к цели</div>
+            <div class="card-hint">Нажми, чтобы увидеть пример ↗</div>
+            <div class="card-content hidden">
+              <div class="card-desc">Связываем способ оплаты с тем, что действительно важно родителю.</div>
+              <div class="example">«Вы ведь хотите, чтобы ребёнок спокойно занимался и двигался к своей цели. Давайте подберём вариант оплаты, который не станет дополнительным поводом для переживаний».</div>
+            </div>
+          </div>
+        </button>
+        <button class="flip-card" type="button" aria-expanded="false">
+          <div class="card-inner">
+            <div class="card-top"><span class="card-num">ИНСТРУМЕНТ 07</span><span class="card-icon">↗</span></div>
+            <div class="card-title">Смена угла зрения</div>
+            <div class="card-hint">Нажми, чтобы увидеть пример ↗</div>
+            <div class="card-content hidden">
+              <div class="card-desc">Предлагаем посмотреть на ситуацию с другой стороны, не споря с родителем.</div>
+              <div class="example">«Вопрос не только в том, готовы ли вы заплатить всю сумму сейчас. Можно ещё посмотреть, насколько комфортно вам распределить расходы на несколько месяцев».</div>
+            </div>
+          </div>
+        </button>
+      </div>
+      <div class="bottom-cta"><button class="btn btn-primary" id="to-practice">К практике →</button></div>
+    </div>
+  </section>
+
+  <section id="page-practice" class="hidden">
+    <div class="hero">
+      <div class="eyebrow">Командная работа</div>
+      <h1>Время применить инструменты!</h1>
+      <p>Объединитесь в команды, подготовьте решение и выберите представителя для презентации.</p>
+    </div>
+    <div class="practice-layout">
+      <div class="panel">
+        <div class="kicker">Шесть ситуаций · шесть команд</div>
+        <h2>Ваш кейс</h2>
+        <p class="lead">У каждой команды 5 минут на подготовку. Затем один участник презентует решение от лица команды.</p>
+        <div class="cases-grid">
+          <article class="case-card">
+            <h3 class="case-title">Зал №1. 10 класс</h3>
+            <p class="case-text">Родитель ищет подготовку по математике и русскому языку. Сравнивает Умскул с частными репетиторами, бюджет семьи ограничен, но хочет обеспечить ребёнку качественную подготовку по обоим предметам.</p>
+            <div class="case-task">ПРЕЗЕНТУЙТЕ РАССРОЧКУ</div>
+          </article>
+          <article class="case-card">
+            <h3 class="case-title">Зал №2. 9 класс</h3>
+            <p class="case-text">Мама понимает, что ребёнку нужна системная подготовка к ОГЭ сразу по трём предметам. Планировала начать занятия ближе к зиме, чтобы успеть накопить нужную сумму.</p>
+            <div class="case-task">ПРЕЗЕНТУЙТЕ РАССРОЧКУ</div>
+          </article>
+          <article class="case-card">
+            <h3 class="case-title">Зал №3. 11 класс</h3>
+            <p class="case-text">Родитель хочет, чтобы ребёнок поступил в сильный вуз, и рассматривает подготовку по трём предметам. При этом семья привыкла планировать крупные расходы заранее и не любит единовременно тратить большие суммы.</p>
+            <div class="case-task">ПРЕЗЕНТУЙТЕ РАССРОЧКУ</div>
+          </article>
+          <article class="case-card">
+            <h3 class="case-title">Зал №4. 10 класс</h3>
+            <p class="case-text">После презентации стоимости и кредитной оплаты родитель говорит: «Мы принципиально не берём кредиты. Не хочу никаких обязательств перед банками».</p>
+            <div class="case-task">ОТРАБОТАЙТЕ ВОЗРАЖЕНИЕ</div>
+          </article>
+          <article class="case-card">
+            <h3 class="case-title">Зал №5. 11 класс</h3>
+            <p class="case-text">После презентации оплаты на 24 месяца родитель возражает: «Почему я должен платить два года, если ребёнок закончит школу гораздо раньше?»</p>
+            <div class="case-task">ОТРАБОТАЙТЕ ВОЗРАЖЕНИЕ</div>
+          </article>
+          <article class="case-card">
+            <h3 class="case-title">Зал №6. 9 класс</h3>
+            <p class="case-text">После презентации стоимости родитель говорит: «Одной суммой сейчас оплатить не можем, но рассрочку оформлять тоже не хотим. Давайте подумаем».</p>
+            <div class="case-task">ОТРАБОТАЙТЕ ВОЗРАЖЕНИЕ</div>
+          </article>
+        </div>
+      </div>
+      <aside class="timer-panel" id="timer-panel">
+        <div class="timer-kicker">Время на подготовку</div>
+        <div class="timer-display" id="timer-display" role="timer" aria-live="off">05:00</div>
+        <div class="timer-status" id="timer-status">Команда готова? Запускай таймер.</div>
+        <div class="timer-track"><span id="timer-progress"></span></div>
+        <div class="timer-buttons">
+          <button class="btn btn-orange" id="timer-start">Старт</button>
+          <button class="btn btn-ghost" id="timer-reset">Сбросить</button>
+        </div>
+        <div class="timer-note">Без звука · 5 минут на команду</div>
+      </aside>
+    </div>
+    <div class="actions"><button class="btn btn-ghost" id="back-tools">← К инструментам</button></div>
+  </section>
+  <div class="footer">UMSCHOOL ONE · SALES LAB</div>
+</div>
+<script>
+const pageTools=document.getElementById('page-tools');
+const pagePractice=document.getElementById('page-practice');
+const pageLabel=document.getElementById('page-label');
+function showPage(which){
+  const practice=which==='practice';
+  pageTools.classList.toggle('hidden',practice);
+  pagePractice.classList.toggle('hidden',!practice);
+  pageLabel.textContent=practice?'Командная практика':'Инструменты презентации';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.flip-card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    const open=card.classList.toggle('open');
+    card.setAttribute('aria-expanded',String(open));
+    card.querySelector('.card-content').classList.toggle('hidden',!open);
+    card.querySelector('.card-hint').classList.toggle('hidden',open);
+  });
+});
+document.getElementById('to-practice').addEventListener('click',()=>showPage('practice'));
+document.getElementById('back-tools').addEventListener('click',()=>showPage('tools'));
+
+const TOTAL=5*60;
+let remaining=TOTAL;
+let interval=null;
+const display=document.getElementById('timer-display');
+const statusText=document.getElementById('timer-status');
+const progress=document.getElementById('timer-progress');
+const panel=document.getElementById('timer-panel');
+const startBtn=document.getElementById('timer-start');
+function renderTimer(){
+  const min=Math.floor(remaining/60).toString().padStart(2,'0');
+  const sec=(remaining%60).toString().padStart(2,'0');
+  display.textContent=`${min}:${sec}`;
+  progress.style.width=`${(remaining/TOTAL)*100}%`;
+}
+function stopTimer(){
+  if(interval!==null){clearInterval(interval);interval=null;}
+  startBtn.textContent='Старт';
+}
+function tick(){
+  remaining=Math.max(0,remaining-1);
+  renderTimer();
+  if(remaining===0){
+    stopTimer();
+    panel.classList.add('finished');
+    statusText.textContent='Время вышло! Переходим к презентации решений.';
+    startBtn.disabled=true;
+  }
+}
+startBtn.addEventListener('click',()=>{
+  if(interval!==null)return;
+  if(remaining===0)return;
+  panel.classList.remove('finished');
+  statusText.textContent='Команда готовит решение…';
+  startBtn.textContent='Идёт отсчёт';
+  interval=setInterval(tick,1000);
+});
+document.getElementById('timer-reset').addEventListener('click',()=>{
+  stopTimer();
+  remaining=TOTAL;
+  panel.classList.remove('finished');
+  startBtn.disabled=false;
+  statusText.textContent='Команда готова? Запускай таймер.';
+  renderTimer();
+});
+renderTimer();
+</script>
+</body>
+</html>
